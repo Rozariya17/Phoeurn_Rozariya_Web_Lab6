@@ -7,47 +7,71 @@
   <!-- Tailwind + DaisyUI CDN -->
   <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{ --bg-dark:#041923; --card-dark:#06232b; --accent:#0ea5a3; --accent-600:#0b8f88; --muted:#9fb6b3 }
+    body{ font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background: linear-gradient(180deg,var(--bg-dark),#04202a); color: #e6fffb }
+    .glass{ background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.04); box-shadow: 0 12px 36px rgba(2,6,23,0.6); border-radius: 14px }
+    h2 { color: var(--accent) ; margin:0 }
+    .primary-btn{ background:linear-gradient(90deg,var(--accent),var(--accent-600)); color:#042022; border:none; padding:10px 12px; border-radius:10px }
+    .input.input-bordered{ background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.06); color: #e6fffb; border-radius:10px; padding:12px }
+    .label{ color:#9fb6b3; font-weight:600 }
+    .login-card{ width:720px; max-width:92%; border-radius:14px; padding:26px }
+    .muted-sub{ color:#9fb6b3; font-size:13px; margin-bottom:10px }
+    .two-column{ display:grid; grid-template-columns:1fr 380px; gap:18px }
+    @media (max-width:980px){ .two-column{ grid-template-columns:1fr } .login-card{ width:92% } }
+    .user-table table{ width:100%; border-collapse:separate; border-spacing:0; }
+    .user-table thead th{ text-align:left; padding:10px 12px; color:#e6fffb; font-weight:600; font-size:14px }
+    .user-table tbody td{ padding:12px; border-top:1px solid rgba(255,255,255,0.03); color:#e6fffb }
+    .delete-small{ background:transparent; border:1px solid rgba(239,68,68,0.12); color:#fecaca; padding:6px 8px; border-radius:8px }
+  </style>
 </head>
-<body class="bg-gray-100 p-10">
+<body class="flex items-center justify-center min-h-screen p-6">
 
-<div class="max-w-2xl mx-auto">
-
-  <div class="card bg-white shadow-xl p-6 mb-6">
-    <h2 class="text-2xl font-bold mb-4">Register User</h2>
-    <div class="flex items-center mb-4">
-        <p id="welcome" class="mb-4 text-green-600 txt-"></p>
-        <button class="btn btn-error ml-auto" onclick="logout()">Logout</button>
-    </div>
-    
-
-    <div class="form-control mb-3">
-      <label class="label">Full Name</label>
-      <input type="text" id="fullName" class="input input-bordered">
+  <div class="card glass login-card" style="max-width:980px; width:92%">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <div>
+        <h2 class="text-2xl font-bold">Register Users</h2>
+        <div class="muted-sub">Add new users and manage the list</div>
+      </div>
+      <div style="text-align:right">
+        <p id="welcome" style="margin:0;color:var(--muted)"></p>
+        <button class="outline-btn" style="margin-top:8px" onclick="logout()">Logout</button>
+      </div>
     </div>
 
-    <div class="form-control mb-3">
-      <label class="label">Email</label>
-      <input type="email" id="email" class="input input-bordered">
+    <div style="margin-top:6px">
+      <div class="form-control mb-3">
+        <label class="label">Full Name</label>
+        <input type="text" id="fullName" class="input input-bordered">
+      </div>
+
+      <div class="form-control mb-3">
+        <label class="label">Email</label>
+        <input type="email" id="email" class="input input-bordered">
+      </div>
+
+      <div class="form-control mb-3">
+        <label class="label">Phone</label>
+        <input type="text" id="phone" class="input input-bordered">
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <button class="outline-btn" style="flex:1" onclick="clearForm()">Clear</button>
+        <button class="primary-btn" style="flex:1" onclick="registerUser()">Register</button>
+      </div>
     </div>
 
-    <div class="form-control mb-3">
-      <label class="label">Phone</label>
-      <input type="text" id="phone" class="input input-bordered">
+    <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:18px 0">
+
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:600;color:var(--accent)">Registered Users</div>
+        <div style="font-size:13px;color:var(--muted)"></div>
+      </div>
+      <div class="user-table" id="userTable"></div>
     </div>
-    <div class="flex w-full gap-2 mt-5">
-        <button class="btn btn-secondary flex-1 ml-2" onclick="clearForm()">Clear</button>
-        <button class="btn btn-primary flex-1" onclick="registerUser()">Register</button>
-        
-    </div>
-    
   </div>
-
-  <div class="card bg-white shadow-xl p-6">
-    <h3 class="text-xl font-bold mb-4">Registered Users</h3>
-    <div id="userTable"></div>
-  </div>
-
-</div>
 
 <script>
 // -------------------- COOKIE FUNCTIONS --------------------
